@@ -1,5 +1,11 @@
 # Basalt-Ampere (`sm_86`)
 
+> **AVX-only CPU port (branch `avx-sm86`)** — for an AVX-only host: Intel Xeon E5-2690 v2
+> (AVX, no AVX2/FMA/F16C) + 2× RTX 3060 12 GB. Basalt-Ampere 0.7.2 + the AVX floor from
+> `labastov/basalt-avx` v0.7.3: DFlash2 and MTP drafters work, a full 512K conversation fits,
+> 4096 images per conversation built in. Changes, tested numbers and limits:
+> [`AVX-SM86-PORT.md`](AVX-SM86-PORT.md). Start with `bash run.sh`.
+
 **Basalt-Ampere** is the community NVIDIA Ampere (`sm_86` — RTX 3090, RTX 3080, RTX A6000, etc.) fork of [KurrynDev13/Basalt-Ada](https://github.com/KurrynDev13/Basalt-Ada) (`v0.7.2-ada.6`), built on upstream [Basalt](https://github.com/jesdga95/basalt). It is a local 3-tier inference engine (VRAM, system RAM, and NVMe SSD) for large language models: **Qwen3.8-Flash-Next**, **DeepSeek-V4.1-Flash**, **Qwen3.8-27B**, **Qwen4-35B-A3B**, **Qwen3.6-35B-A3B**, **Hy4-flash**, **Inkling 2 Mini**, **ERNIE-5.5-Flash**, **Gemma 4**, and **GLM-5.3-Flash** — all 10 model families build cleanly under `-DCMAKE_CUDA_ARCHITECTURES=86 -DBASALT_MODELS=all`. The built-in server speaks the OpenAI and Anthropic APIs.
 
 Thanks to **Sudoeste** for suggesting publishing standalone `sm_86` as its own fork!
